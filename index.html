@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Support North West | Local IT Support, Websites &amp; SEO</title>
+<meta name="description" content="Local IT support, website builds and SEO across Boothstown, Worsley, Swinton, Leigh, Bolton and the surrounding North West. Call 07745 496095.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0C3F91;
+    --teal: #2E93B0;
+    --cyan: #4FCDF0;
+    --ink: #131417;
+    --ink-soft: #1B1D22;
+    --paper: #F5F7FA;
+    --paper-line: #E3E7ED;
+    --slate: #5B6472;
+    --white: #FFFFFF;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    font-weight:600;
+  }
+  .eyebrow.on-light{color:var(--teal);}
+
+  /* ---------- NAV ---------- */
+  header{
+    background:var(--ink);
+    position:sticky;top:0;z-index:50;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;padding-bottom:14px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:34px;width:auto;}
+  .brand-text{font-family:'Space Grotesk',sans-serif;color:var(--white);font-weight:600;font-size:15px;letter-spacing:-0.01em;}
+  .brand-text span{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;color:var(--cyan);font-weight:500;margin-top:2px;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{color:rgba(255,255,255,0.72);font-size:14.5px;font-weight:500;transition:color .15s;}
+  .nav-links a:hover{color:var(--white);}
+  .nav-call{
+    display:flex;align-items:center;gap:8px;
+    background:var(--cyan);color:var(--ink);
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13.5px;
+    padding:9px 16px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .nav-call:hover{background:#7fdcf5;}
+  .menu-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 96px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 82% 15%, rgba(79,205,240,0.14), transparent 70%),
+      radial-gradient(500px 380px at 100% 90%, rgba(46,147,176,0.16), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);
+    font-weight:700;
+    margin:16px 0 20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--cyan),var(--teal) 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:17.5px;color:rgba(255,255,255,0.72);max-width:46ch;margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px;}
+
+  /* signal-ring call button — the signature element */
+  .call-signal{
+    position:relative;display:inline-flex;
+  }
+  .call-signal .ring{
+    position:absolute;inset:0;border-radius:999px;
+    border:1.5px solid var(--cyan);
+    animation:ping 2.6s cubic-bezier(.2,.6,.3,1) infinite;
+    opacity:0;
+  }
+  .call-signal .ring:nth-child(2){animation-delay:.9s;}
+  @keyframes ping{
+    0%{transform:scale(1);opacity:.55;}
+    100%{transform:scale(1.55);opacity:0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .call-signal .ring{animation:none;display:none;}
+  }
+  .btn-call{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--cyan);color:var(--ink);
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;
+    padding:15px 26px;border-radius:999px;
+    box-shadow:0 8px 24px -8px rgba(79,205,240,0.5);
+  }
+  .btn-call:hover{background:#7fdcf5;}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    color:rgba(255,255,255,0.85);
+    font-size:14.5px;font-weight:500;
+    border-bottom:1px solid rgba(255,255,255,0.3);
+    padding-bottom:2px;
+  }
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  .hero-badges{display:flex;gap:20px;margin-top:40px;}
+  .hero-badge{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,0.55);}
+  .hero-badge b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--white);font-weight:600;}
+
+  .hero-art{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-art img{width:100%;max-width:340px;filter:drop-shadow(0 20px 60px rgba(79,205,240,0.25));}
+
+  /* ---------- SERVICES ---------- */
+  .services{padding:88px 0;}
+  .section-head{max-width:56ch;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,36px);margin-top:10px;}
+  .section-head p{color:var(--slate);font-size:16px;margin-top:12px;}
+
+  .service-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .service-num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);font-weight:600;
+    margin-bottom:18px;
+  }
+  .service-card h3{font-size:19px;margin-bottom:10px;}
+  .service-card p{color:var(--slate);font-size:14.5px;}
+
+  /* ---------- IT TRACKS ---------- */
+  .tracks{padding:88px 0;background:var(--white);border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);}
+  .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .track-card{
+    border:1px solid var(--paper-line);
+    border-radius:20px;
+    padding:36px 32px;
+    background:var(--paper);
+  }
+  .track-card.business{
+    background:var(--ink);color:var(--white);
+    border-color:var(--ink);
+    position:relative;overflow:hidden;
+  }
+  .track-card.business::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(380px 260px at 100% 0%, rgba(79,205,240,0.16), transparent 70%);
+  }
+  .track-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative;}
+  .track-head h3{font-size:22px;}
+  .track-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:5px 12px;
+  }
+  .track-card.business .track-tag{color:var(--cyan);border-color:var(--cyan);}
+  .track-list{list-style:none;position:relative;}
+  .track-list li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:11px 0;
+    border-top:1px solid var(--paper-line);
+    font-size:14.5px;
+  }
+  .track-card.business .track-list li{border-top-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.82);}
+  .track-list li:first-child{border-top:none;}
+  .track-list li::before{content:"→";color:var(--teal);font-weight:600;flex-shrink:0;}
+  .track-card.business .track-list li::before{color:var(--cyan);}
+
+  .engagement-row{
+    position:relative;
+    display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;
+  }
+  .engagement-pill{
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    color:rgba(255,255,255,0.85);
+    padding:9px 14px;border-radius:10px;
+    flex:1;min-width:150px;
+  }
+  .engagement-pill b{display:block;font-family:'Space Grotesk',sans-serif;font-size:14.5px;color:var(--white);font-weight:600;margin-bottom:2px;}
+
+  /* ---------- COVERAGE ---------- */
+  .coverage{
+    background:var(--ink-soft);color:var(--white);
+    padding:80px 0;
+  }
+  .coverage .section-head p{color:rgba(255,255,255,0.6);}
+  .coverage .section-head h2{color:var(--white);}
+  .town-grid{
+    display:flex;flex-wrap:wrap;gap:12px;
+  }
+  .town-chip{
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:500;
+    border:1px solid rgba(255,255,255,0.16);
+    color:rgba(255,255,255,0.85);
+    padding:10px 18px;border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .town-chip::before{
+    content:"";width:6px;height:6px;border-radius:999px;background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(79,205,240,0.15);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    padding:96px 0;
+    background:linear-gradient(180deg, var(--paper), #EDF1F6);
+  }
+  .contact-panel{
+    background:var(--ink);color:var(--white);
+    border-radius:20px;
+    padding:56px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-panel::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(420px 300px at 90% 10%, rgba(79,205,240,0.18), transparent 70%);
+  }
+  .contact-panel h2{position:relative;font-size:clamp(24px,3vw,32px);margin-bottom:14px;}
+  .contact-panel p{position:relative;color:rgba(255,255,255,0.68);font-size:15.5px;max-width:42ch;}
+  .contact-methods{position:relative;display:flex;flex-direction:column;gap:14px;}
+  .contact-method{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;padding:16px 20px;
+    transition:background .15s, border-color .15s;
+  }
+  .contact-method:hover{background:rgba(255,255,255,0.1);border-color:var(--cyan);}
+  .contact-method .ic{
+    width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    background:var(--cyan);color:var(--ink);
+  }
+  .contact-method .cm-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:.08em;text-transform:uppercase;}
+  .contact-method .cm-value{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:34px 0;border-top:1px solid rgba(255,255,255,0.08);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer .fbrand{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+  footer .fbrand img{height:20px;width:auto;}
+
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;}
+    .hero-art img{max-width:220px;}
+    .service-grid{grid-template-columns:1fr;}
+    .contact-panel{grid-template-columns:1fr;padding:36px 26px;}
+    .nav-links{display:none;}
+    footer .wrap{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <img src="logo-icon.png" alt="Tech Support North West logo">
+      <span class="brand-text">Tech Support<span>NORTH WEST</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#it-support">IT support</a>
+      <a href="#coverage">Coverage area</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="tel:07745496095" class="nav-call">📞 07745 496095</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Local IT Support · Websites · SEO</p>
+      <h1>IT problems sorted by someone <em>local</em>, not a call centre.</h1>
+      <p class="lead">Tech Support North West helps homes and small businesses across Bolton, Leigh, Wigan and the surrounding boroughs with hands-on IT support, website builds and SEO — no jargon, no waiting on hold.</p>
+      <div class="hero-ctas">
+        <span class="call-signal">
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <a href="tel:07745496095" class="btn-call">Call 07745 496095</a>
+        </span>
+        <a href="https://wa.me/447745496095" class="btn-ghost" target="_blank" rel="noopener">Message on WhatsApp →</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><b>10</b>towns covered</div>
+        <div class="hero-badge"><b>On-site</b>&amp; remote help</div>
+        <div class="hero-badge"><b>No</b>call-out jargon</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="logo-full-dark.png" alt="Tech Support North West">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow on-light">What we do</p>
+      <h2>Three ways we keep you running</h2>
+      <p>From a laptop that won't behave to a business that needs to be found online — one local contact for all of it.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>IT Support</h3>
+        <p>Slow PCs, broken Wi‑Fi, virus removal, backups and general troubleshooting — for home users and small businesses, on-site or remote.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Websites</h3>
+        <p>Simple, fast, secure websites for local businesses — built properly and easy for you to keep updated once it's live.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>SEO</h3>
+        <p>Making sure people searching for your services nearby can actually find you — practical, no-nonsense local SEO.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracks" id="it-support">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow on-light">IT support, in more detail</p>
+      <h2>Whatever you're dealing with, there's a way in</h2>
+      <p>Two clear routes — pick whichever sounds like you.</p>
+    </div>
+    <div class="track-grid">
+      <div class="track-card home">
+        <div class="track-head">
+          <h3>For your home</h3>
+          <span class="track-tag">Pay per visit</span>
+        </div>
+        <ul class="track-list">
+          <li>PC &amp; laptop speed-ups, virus and malware removal</li>
+          <li>Wi‑Fi troubleshooting, dead zones and router setup</li>
+          <li>New device setup — laptop, phone, tablet, smart TV</li>
+          <li>Printer setup and "why won't it print" fixes</li>
+          <li>Data backup and file recovery</li>
+          <li>Smart home devices — cameras, speakers, doorbells</li>
+          <li>General "just come and fix it" callouts</li>
+        </ul>
+      </div>
+      <div class="track-card business">
+        <div class="track-head">
+          <h3>For your business</h3>
+          <span class="track-tag">Your choice</span>
+        </div>
+        <ul class="track-list">
+          <li>Backup and disaster recovery setup</li>
+          <li>Business Wi‑Fi and network setup</li>
+          <li>New starter / leaver device and account setup</li>
+          <li>Basic cyber security — antivirus, patching, password managers</li>
+          <li>Office 365 / Google Workspace setup and migration</li>
+          <li>Ongoing troubleshooting and general support</li>
+        </ul>
+        <div class="engagement-row">
+          <div class="engagement-pill"><b>Ad-hoc</b>Call as and when you need us, no commitment</div>
+          <div class="engagement-pill"><b>Monthly retainer</b>Ongoing support with priority response</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" id="coverage">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Coverage area</p>
+      <h2>Based locally, working across the North West</h2>
+      <p>If you're in or near one of these areas, we can usually get to you the same or next day.</p>
+    </div>
+    <div class="town-grid">
+      <span class="town-chip">Boothstown</span>
+      <span class="town-chip">Worsley</span>
+      <span class="town-chip">Mosley Common</span>
+      <span class="town-chip">Swinton</span>
+      <span class="town-chip">Tyldesley</span>
+      <span class="town-chip">Astley</span>
+      <span class="town-chip">Atherton</span>
+      <span class="town-chip">Leigh</span>
+      <span class="town-chip">Westhoughton</span>
+      <span class="town-chip">Bolton</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Get in touch and let's fix it</h2>
+        <p>Call, WhatsApp, or drop a message — whichever's easiest for you. We usually reply the same day.</p>
+      </div>
+      <div class="contact-methods">
+        <a href="tel:07745496095" class="contact-method">
+          <span class="ic">📞</span>
+          <span>
+            <span class="cm-label">Call</span><br>
+            <span class="cm-value">07745 496095</span>
+          </span>
+        </a>
+        <a href="https://wa.me/447745496095" class="contact-method" target="_blank" rel="noopener">
+          <span class="ic">💬</span>
+          <span>
+            <span class="cm-label">WhatsApp Business</span><br>
+            <span class="cm-value">Message us</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <img src="logo-icon.png" alt="Tech Support North West">
+      TECH SUPPORT NORTH WEST
+    </div>
+    <div>© <span id="year"></span> Tech Support North West. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
