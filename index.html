@@ -149,7 +149,7 @@
     position:relative;
     display:flex;align-items:center;justify-content:center;
   }
-  .hero-art img{width:100%;max-width:340px;filter:drop-shadow(0 20px 60px rgba(79,205,240,0.25));}
+  .hero-art img{width:100%;max-width:440px;filter:drop-shadow(0 20px 60px rgba(79,205,240,0.25));}
 
   /* ---------- SERVICES ---------- */
   .services{padding:88px 0;}
@@ -297,7 +297,7 @@
   @media (max-width: 860px){
     .hero-grid{grid-template-columns:1fr;}
     .hero-art{order:-1;}
-    .hero-art img{max-width:220px;}
+    .hero-art img{max-width:min(320px, 78vw);}
     .track-grid{grid-template-columns:1fr;}
     .engagement-row{flex-direction:column;}
     .engagement-pill{min-width:0;}
