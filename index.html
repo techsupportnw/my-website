@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tech Support North West | Local IT Support, Websites &amp; SEO</title>
-<meta name="description" content="Local IT support, website builds and SEO across Boothstown, Worsley, Swinton, Leigh, Bolton and the surrounding North West. Call 07745 496095.">
+<title>Tech Support North West | Local IT Support</title>
+<meta name="description" content="Local IT support for homes and small businesses across Boothstown, Worsley, Swinton, Leigh, Bolton and the surrounding North West. Call 07745 496095.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -177,12 +177,13 @@
 
   /* ---------- IT TRACKS ---------- */
   .tracks{padding:88px 0;background:var(--white);border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);}
-  .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;}
   .track-card{
     border:1px solid var(--paper-line);
     border-radius:20px;
     padding:36px 32px;
     background:var(--paper);
+    display:flex;flex-direction:column;
   }
   .track-card.business{
     background:var(--ink);color:var(--white);
@@ -215,6 +216,8 @@
   .engagement-row{
     position:relative;
     display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;
+    margin-top:auto;
+    padding-top:24px;
   }
   .engagement-pill{
     font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
@@ -295,7 +298,9 @@
     .hero-grid{grid-template-columns:1fr;}
     .hero-art{order:-1;}
     .hero-art img{max-width:220px;}
-    .service-grid{grid-template-columns:1fr;}
+    .track-grid{grid-template-columns:1fr;}
+    .engagement-row{flex-direction:column;}
+    .engagement-pill{min-width:0;}
     .contact-panel{grid-template-columns:1fr;padding:36px 26px;}
     .nav-links{display:none;}
     footer .wrap{flex-direction:column;text-align:center;}
@@ -311,7 +316,6 @@
       <span class="brand-text">Tech Support<span>NORTH WEST</span></span>
     </a>
     <div class="nav-links">
-      <a href="#services">Services</a>
       <a href="#it-support">IT support</a>
       <a href="#coverage">Coverage area</a>
       <a href="#contact">Contact</a>
@@ -323,16 +327,16 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Local IT Support · Websites · SEO</p>
+      <p class="eyebrow">Local IT Support</p>
       <h1>IT problems sorted by someone <em>local</em>, not a call centre.</h1>
-      <p class="lead">Tech Support North West helps homes and small businesses across Bolton, Leigh, Wigan and the surrounding boroughs with hands-on IT support, website builds and SEO — no jargon, no waiting on hold.</p>
+      <p class="lead">Tech Support North West helps homes and small businesses across Bolton, Leigh, Wigan and the surrounding boroughs with hands-on IT support — no jargon, no waiting on hold.</p>
       <div class="hero-ctas">
         <span class="call-signal">
           <span class="ring"></span>
           <span class="ring"></span>
           <a href="tel:07745496095" class="btn-call">Call 07745 496095</a>
         </span>
-        <a href="https://wa.me/447745496095" class="btn-ghost" target="_blank" rel="noopener">Message on WhatsApp →</a>
+        <a href="https://wa.me/message/BMNL2UOHUXY5I1" class="btn-ghost" target="_blank" rel="noopener">Message on WhatsApp →</a>
       </div>
       <div class="hero-badges">
         <div class="hero-badge"><b>10</b>towns covered</div>
@@ -342,33 +346,6 @@
     </div>
     <div class="hero-art">
       <img src="logo-full-dark.png" alt="Tech Support North West">
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow on-light">What we do</p>
-      <h2>Three ways we keep you running</h2>
-      <p>From a laptop that won't behave to a business that needs to be found online — one local contact for all of it.</p>
-    </div>
-    <div class="service-grid">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <h3>IT Support</h3>
-        <p>Slow PCs, broken Wi‑Fi, virus removal, backups and general troubleshooting — for home users and small businesses, on-site or remote.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <h3>Websites</h3>
-        <p>Simple, fast, secure websites for local businesses — built properly and easy for you to keep updated once it's live.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <h3>SEO</h3>
-        <p>Making sure people searching for your services nearby can actually find you — practical, no-nonsense local SEO.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -456,11 +433,18 @@
             <span class="cm-value">07745 496095</span>
           </span>
         </a>
-        <a href="https://wa.me/447745496095" class="contact-method" target="_blank" rel="noopener">
+        <a href="https://wa.me/message/BMNL2UOHUXY5I1" class="contact-method" target="_blank" rel="noopener">
           <span class="ic">💬</span>
           <span>
             <span class="cm-label">WhatsApp Business</span><br>
             <span class="cm-value">Message us</span>
+          </span>
+        </a>
+        <a href="https://instagram.com/techsupport_nw" class="contact-method" target="_blank" rel="noopener">
+          <span class="ic">📷</span>
+          <span>
+            <span class="cm-label">Instagram</span><br>
+            <span class="cm-value">@techsupport_nw</span>
           </span>
         </a>
       </div>
@@ -474,6 +458,7 @@
       <img src="logo-icon.png" alt="Tech Support North West">
       TECH SUPPORT NORTH WEST
     </div>
+    <a href="https://instagram.com/techsupport_nw" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;">@techsupport_nw</a>
     <div>© <span id="year"></span> Tech Support North West. All rights reserved.</div>
   </div>
 </footer>
